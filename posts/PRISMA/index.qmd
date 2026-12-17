@@ -18,14 +18,14 @@ Then I found the `PRISMA2020` R package, and it changed how I do this completely
 
 Install it from CRAN:
 
-```         
+```r
 install.packages("PRISMA2020")
 library(PRISMA2020)
 ```
 
 To locate the bundled template and see where it lives on your machine:
 
-```         
+```r
 csvFile <- system.file("extdata", "PRISMA.csv", package = "PRISMA2020")
 csvFile   # prints the full path so you can open and copy it
 ```
@@ -42,7 +42,7 @@ For my review the records came in from seven different sources, so I made sure e
 
 Once the CSV was filled in, the rest was short:
 
-```         
+```r
 # Read in my filled-in template
 data <- read.csv("data/prisma.csv")
 
@@ -69,4 +69,4 @@ Two arguments are worth knowing, because they caught me out at first. `previous`
 
 Here is the finished diagram for my review:
 
-![](prisma.png)
+![](prisma.png){fig-alt="PRISMA 2020 flow diagram for my review, drawn with the PRISMA2020 R package"}

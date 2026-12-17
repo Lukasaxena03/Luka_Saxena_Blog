@@ -14,7 +14,7 @@ website:
       - text: "About"
         href: about.qmd
       - icon: ORCiD
-        href: https://orcid.org/my-orcid?orcid=0009-0004-8474-6383
+        href: https://orcid.org/0009-0004-8474-6383
         aria-label: ORCiD
       - icon: linkedin
         href: https://www.linkedin.com/in/luka-saxena

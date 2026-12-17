@@ -22,8 +22,6 @@ toc: false
 
 library(ggplot2)
 
-library(ggplot2)
-
 hobbies <- data.frame(
   label  = c("skiing", "gym", "soccer", "diy", "dogs & cats",
              "9-5 beach in summer", "airshow enthusiast",
