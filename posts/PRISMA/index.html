@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -107,7 +142,7 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://orcid.org/my-orcid?orcid=0009-0004-8474-6383"> <i class="bi bi-ORCiD" role="img" aria-label="ORCiD">
+    <a class="nav-link" href="https://orcid.org/0009-0004-8474-6383"> <i class="bi bi-ORCiD" role="img" aria-label="ORCiD">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -177,11 +212,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="step-1-get-the-package-and-the-csv-template" class="level3">
 <h3 class="anchored" data-anchor-id="step-1-get-the-package-and-the-csv-template">Step 1: get the package and the CSV template</h3>
 <p>Install it from CRAN:</p>
-<pre><code>install.packages("PRISMA2020")
-library(PRISMA2020)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"PRISMA2020"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(PRISMA2020)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To locate the bundled template and see where it lives on your machine:</p>
-<pre><code>csvFile &lt;- system.file("extdata", "PRISMA.csv", package = "PRISMA2020")
-csvFile   # prints the full path so you can open and copy it</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>csvFile <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"PRISMA.csv"</span>, <span class="at">package =</span> <span class="st">"PRISMA2020"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>csvFile   <span class="co"># prints the full path so you can open and copy it</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Open that file, save a copy into your project, and fill in your own numbers.</p>
 </section>
 <section id="step-2-fill-in-your-counts" class="level3">
@@ -192,30 +227,30 @@ csvFile   # prints the full path so you can open and copy it</code></pre>
 <section id="step-3-the-code-i-used" class="level3">
 <h3 class="anchored" data-anchor-id="step-3-the-code-i-used">Step 3: the code I used</h3>
 <p>Once the CSV was filled in, the rest was short:</p>
-<pre><code># Read in my filled-in template
-data &lt;- read.csv("data/prisma.csv")
-
-# Convert it into the structure the package expects
-data &lt;- PRISMA_data(data)
-
-# Build the diagram
-plot &lt;- PRISMA_flowdiagram(
-  data,
-  fontsize    = 12,
-  interactive = FALSE,   # set TRUE for an interactive HTML version
-  previous    = FALSE,   # I had no previous-version arm
-  other       = TRUE     # I did have "other" sources, so keep this on
-)
-
-plot
-
-PRISMA_save(plot, filename = "prisma_flowdiagram.png", filetype = "PNG")</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in my filled-in template</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/prisma.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert it into the structure the package expects</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">PRISMA_data</span>(data)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the diagram</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>plot <span class="ot">&lt;-</span> <span class="fu">PRISMA_flowdiagram</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  data,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">fontsize    =</span> <span class="dv">12</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">interactive =</span> <span class="cn">FALSE</span>,   <span class="co"># set TRUE for an interactive HTML version</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">previous    =</span> <span class="cn">FALSE</span>,   <span class="co"># I had no previous-version arm</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">other       =</span> <span class="cn">TRUE</span>     <span class="co"># I did have "other" sources, so keep this on</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>plot</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="fu">PRISMA_save</span>(plot, <span class="at">filename =</span> <span class="st">"prisma_flowdiagram.png"</span>, <span class="at">filetype =</span> <span class="st">"PNG"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Two arguments are worth knowing, because they caught me out at first. <code>previous</code> controls the left-hand arm for studies carried over from an earlier version of the review, and <code>other</code> controls the arm for records found through methods other than database searching. If your diagram looks off or has empty boxes, these two toggles are usually the culprit.</p>
 </section>
 <section id="the-result" class="level3">
 <h3 class="anchored" data-anchor-id="the-result">The result</h3>
 <p>Here is the finished diagram for my review:</p>
-<p><img src="prisma.png" class="img-fluid"></p>
+<p><img src="prisma.png" class="img-fluid" alt="PRISMA 2020 flow diagram for my review, drawn with the PRISMA2020 R package"></p>
 
 
 </section>
